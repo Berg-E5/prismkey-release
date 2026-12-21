@@ -1,0 +1,20 @@
+services:
+  prismkey:
+    image: ghcr.io/berg-e5/prismkey:latest
+    container_name: prismkey
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      APP_URL: "https://shop.example.com"
+      DATABASE_PATH: "/app/data/prismkey.db"
+      # 首次部署请务必将以下三个密钥替换为随机 32 位以上字符 (openssl rand -hex 32)
+      JWT_USER_SECRET: "CHANGE_ME_USER_SECRET_32CHARS_MIN"
+      JWT_ADMIN_SECRET: "CHANGE_ME_ADMIN_SECRET_32CHARS_MIN"
+      CONFIG_ENCRYPTION_KEY: "CHANGE_ME_AES256_MASTER_KEY_32CHARS"
+      ADMIN_PATH: "vault-ctrl"
+      ADMIN_INIT_EMAIL: "admin@example.com"
+      ADMIN_INIT_PASSWORD: "ChangeMe@2026"
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
