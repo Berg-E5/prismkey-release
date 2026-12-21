@@ -1,0 +1,23 @@
+FROM node:24-slim
+WORKDIR /app
+
+RUN apt-get update -y && apt-get install -y --no-install-recommends curl ca-certificates tar && rm -rf /var/lib/apt/lists/*
+
+ARG RELEASE_TAG=v1.0.0
+RUN curl -fsSL "https://github.com/Berg-E5/prismkey-release/releases/download/${RELEASE_TAG}/prismkey-${RELEASE_TAG}-standalone.tar.gz" -o /tmp/prismkey.tar.gz \
+  && tar -xzf /tmp/prismkey.tar.gz -C /app \
+  && rm -f /tmp/prismkey.tar.gz \
+  && mkdir -p /app/data /app/uploads \
+  && chown -R node:node /app
+
+ENV NODE_ENV=production \
+    PORT=3000 \
+    HOSTNAME=0.0.0.0 \
+    DATABASE_PATH=/app/data/prismkey.db \
+    ADMIN_PATH=admin \
+    ADMIN_INIT_EMAIL=admin@prismkey.local \
+    ADMIN_INIT_PASSWORD=Admin@123456
+
+USER node
+EXPOSE 3000
+CMD ["node", "server.js"]

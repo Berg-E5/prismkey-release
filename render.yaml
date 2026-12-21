@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: prismkey-demo
+    runtime: docker
+    dockerfilePath: ./Dockerfile.demo
+    plan: free
+    healthCheckPath: /api/store/bootstrap
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: ADMIN_PATH
+        value: admin
+      - key: ADMIN_INIT_EMAIL
+        value: admin@prismkey.local
+      - key: ADMIN_INIT_PASSWORD
+        value: Admin@123456
+      - key: JWT_USER_SECRET
+        generateValue: true
+      - key: JWT_ADMIN_SECRET
+        generateValue: true
+      - key: CONFIG_ENCRYPTION_KEY
+        generateValue: true
