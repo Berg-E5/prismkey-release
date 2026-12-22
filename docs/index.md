@@ -3,36 +3,39 @@ layout: home
 
 hero:
   name: "PrismKey"
-  text: "新一代数字商品电商与自动履约平台"
-  tagline: "原生 SSR/SEO · 极速滑出结账 + SSE 秒发 · 成品号内置实时 2FA 动态取码 · 9 通道支付容灾 · 免费自带 Telegram 机器人"
+  text: "新一代数字商品电商与自动化履约平台"
+  tagline: "v1.1.0 全新 Admin Console 2.0 · 原生 SSR/SEO · 成品号内置实时 2FA 取码 · 9 通道多号池容灾 · 免费自带 Telegram 机器人"
   actions:
     - theme: brand
-      text: 30 秒快速部署
+      text: 10 分钟上手教程
+      link: /guide/getting-started
+    - theme: alt
+      text: Admin 2.0 后台手册
+      link: /guide/admin-console
+    - theme: alt
+      text: 30 秒一键部署
       link: /deploy/linux
     - theme: alt
-      text: 体验演示站
-      link: /demo
-    - theme: alt
-      text: 下载 v1.0.0 成品包
+      text: 下载 v1.1.0
       link: https://github.com/Berg-E5/prismkey-release/releases/latest
 
 features:
-  - icon: ⚡
-    title: 极速滑出结账 + SSE 实时保险箱
-    details: 告别多步跳页与轮询刷新。支持多商品合并购物车、批发阶梯价实时计算，支付确认毫秒级动画解锁加密数字资产保险箱。
+  - icon: 🖥️
+    title: Admin Console 2.0 专业级控制台
+    details: 12 大业务模块全侧滑抽屉/模态框交互，含营收净利润双曲线、会员调账、多 SKU 与批发阶梯价编辑器、结构化支付表单与报文检查器。
   - icon: 🔐
-    title: 5 合 1 数字交付引擎（含内置 2FA）
-    details: 原生支持静态卡密、结构化成品号（内置实时 6 位 TOTP 动态取码器）、限次防盗链签名文件、人工定制表单与外部 Webhook 自动开通。
+    title: 5 合 1 交付引擎 + 2FA 保险库
+    details: 支持静态卡密（批次导出防重卖）、成品号内置 30 秒实时 2FA 取码器、50MB 签名文件、人工代充自定义表单与 HMAC Webhook 发货。
   - icon: 💳
-    title: 9 通道支付 + 容灾池 + 回调审计台
-    details: 内置支付宝、微信 v3、易支付、Stripe、PayPal、BEpusdt、TokenPay、站内钱包与 Sandbox 模拟器，支持多账号轮询容灾与一键补单。
-  - icon: 🛡️
-    title: 银行级安全与防恶意锁库风控
-    details: 卡密与商户密钥全量 AES-256-GCM 落盘加密；SQLite WAL 原子行锁零超卖；单 IP 未支付配额、SSRF 拦截、登录爆破锁定与 RBAC API 令牌。
+    title: 9 通道支付容灾与回调审计
+    details: 支付宝、微信 V3、易支付、Stripe、PayPal、BEpusdt、TokenPay、钱包与沙盒；多号池按权重/日限额轮询，Webhook 原文审计一键重放补单。
   - icon: 🏪
-    title: 分销商独立子站 + 站对站供应链
-    details: 支持 /s/[slug] 与独立/泛域名白标子站、T+N 延迟确认结算、订单退款自动冲销；双向 HMAC-SHA256 上下游目录同步与自动进货。
+    title: 分销独立子站 + 站对站供应链
+    details: 支持 /s/[slug] 与独立/泛域名 Host 路由、自定义加价与 T+N 延迟结算；内置双向 HMAC 供货协议，可无缝对接上下游总仓。
   - icon: 🤖
-    title: 免费内置 Telegram 售货机器人
-    details: 无需额外购买授权。支持 /products、/buy、/order、自定义 Mini App 菜单、实时成交推送、用户消息群发与后台免域名交互模拟器。
+    title: 免费内置 Telegram 机器人
+    details: 零额外插件费，可视化配置自定义菜单与 Mini App 按钮、内置交互指令模拟器、实时订单/低库存告警与全量群发广播。
+  - icon: ⚡
+    title: 零外部依赖 · 银行级安全
+    details: 单进程 Next.js + Node 原生 SQLite WAL 原子锁零超卖；AES-256-GCM 全密文落盘、细粒度 RBAC、IP 白名单 API Token、管理员 2FA 与秘密后台路径。
 ---

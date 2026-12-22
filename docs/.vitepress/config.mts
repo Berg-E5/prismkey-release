@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress';
 
 export default defineConfig({
   title: 'PrismKey',
-  description: '新一代全栈数字商品电商与自动化履约平台官方文档',
+  description: '新一代全栈数字商品电商与自动化履约平台官方文档（v1.1.0）',
   lang: 'zh-CN',
   base: '/prismkey-release/',
   lastUpdated: true,
@@ -16,18 +16,20 @@ export default defineConfig({
       provider: 'local',
     },
     nav: [
-      { text: '快速开始', link: '/guide/about' },
-      { text: '部署指南', link: '/deploy/' },
+      { text: '10 分钟上手', link: '/guide/getting-started' },
+      { text: '后台 2.0 手册', link: '/guide/admin-console' },
+      { text: '部署运维', link: '/deploy/' },
       { text: '功能手册', link: '/features/delivery' },
       { text: '开放 API', link: '/api/' },
-      { text: '体验演示站', link: '/demo' },
-      { text: '下载 v1.0.0', link: 'https://github.com/Berg-E5/prismkey-release/releases/latest' },
+      { text: '下载 v1.1.0', link: 'https://github.com/Berg-E5/prismkey-release/releases/latest' },
     ],
     sidebar: [
       {
-        text: '简介与架构',
+        text: '快速上手与简介',
         items: [
           { text: '关于 PrismKey', link: '/guide/about' },
+          { text: '首次上线 10 分钟使用教程', link: '/guide/getting-started' },
+          { text: 'Admin Console 2.0 后台手册', link: '/guide/admin-console' },
           { text: '架构与安全设计', link: '/guide/architecture' },
           { text: '体验演示站与一键部署 Demo', link: '/demo' },
         ],
@@ -38,6 +40,7 @@ export default defineConfig({
           { text: '部署总览与环境要求', link: '/deploy/' },
           { text: 'Linux 一键部署脚本（推荐）', link: '/deploy/linux' },
           { text: 'Docker Compose 部署', link: '/deploy/docker' },
+          { text: '环境变量、升级备份与 FAQ', link: '/deploy/faq' },
         ],
       },
       {
@@ -62,7 +65,7 @@ export default defineConfig({
       { icon: 'github', link: 'https://github.com/Berg-E5/prismkey-release' },
     ],
     footer: {
-      message: 'PrismKey — Next-Generation Digital Commerce & Automated Vault Platform',
+      message: 'PrismKey v1.1.0 — Next-Generation Digital Commerce & Automated Vault Platform',
       copyright: 'Copyright © 2026 PrismKey',
     },
     outline: {
